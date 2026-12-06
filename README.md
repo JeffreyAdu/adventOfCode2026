@@ -9,6 +9,11 @@ The goal is not simply to collect stars. It is to strengthen my computational th
 | Day | Part 1 | Part 2 | Journal |
 | --- | --- | --- | --- |
 | [01](day-01) | Completed ⭐ | Completed ⭐ | [Notes](day-01/notes.md) |
+| [02](day-02) | Pending | Pending | [Notes](day-02/notes.md) |
+| [03](day-03) | Pending | Pending | [Notes](day-03/notes.md) |
+| [04](day-04) | Pending | Pending | [Notes](day-04/notes.md) |
+| [05](day-05) | Pending | Pending | [Notes](day-05/notes.md) |
+| [06](day-06) | Pending | Pending | [Notes](day-06/notes.md) |
 
 ## My approach
 
