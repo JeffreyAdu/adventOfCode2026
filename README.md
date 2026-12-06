@@ -8,7 +8,7 @@ The goal is not simply to collect stars. It is to strengthen my computational th
 
 | Day | Part 1 | Part 2 | Journal |
 | --- | --- | --- | --- |
-| [01](day-01) | Completed | Pending | [Notes](day-01/notes.md) |
+| [01](day-01) | Completed ⭐ | Completed ⭐ | [Notes](day-01/notes.md) |
 
 ## My approach
 
@@ -20,7 +20,7 @@ The goal is not simply to collect stars. It is to strengthen my computational th
 
 Inspired by Richard Reis's *How to Think Like a Programmer: Lessons in Problem Solving*.
 
-I prioritize independent reasoning and use technical documentation when I need to research language features. These journals may be edited for clarity with AI after solving; the original solution code is preserved.
+I prioritize independent reasoning and use technical documentation when I need to research language features. When I consult AI for debugging hints, I document that assistance in the journal. AI also helps edit these retrospective notes for clarity; the original solution code is preserved.
 
 ## Environment
 
