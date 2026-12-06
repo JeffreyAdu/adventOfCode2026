@@ -51,6 +51,50 @@ The problem also reinforced the value of decomposition: each step became easier 
 
 [Original solution](part-1.js)
 
-## Part 2
+## Part 2: Least-frequent IDs and input parsing
 
-Pending.
+**Status:** Accepted by Advent of Code (second gold star). Day 1 complete.
+
+### 1. Understand and plan
+
+The second part changes the selection from the three most frequent IDs to the three least frequent IDs. I reused my frequency table, converted it to sortable entries, and changed the comparator from descending to ascending order. The final multiplication stayed the same.
+
+### 2. Implement and reassess
+
+My first attempt returned zero, which the checker rejected. Inspecting the sorted frequency table revealed an unexpected ID of zero with a count of one. I initially questioned whether zero should be excluded, but that would have treated the symptom rather than explaining its source.
+
+The problem was in the input transformation, not the sorting direction. My original parsing expression was:
+
+```js
+const numbers = content.split(/\n/).map(Number);
+```
+
+A trailing newline creates an empty string when the text is split. JavaScript converts that empty string to zero when passed to `Number()`. This introduced a value that was not an actual ID in the input. Because I was now selecting the least frequent IDs, that extra value affected the result.
+
+### 3. AI assistance and debugging
+
+I asked ChatGPT for a small hint rather than the solution. It suggested inspecting the parsing logic and trying two isolated JavaScript expressions:
+
+```js
+console.log("42\n".split(/\n/)); // ["42", ""]
+console.log(Number(""));          // 0
+```
+
+I connected those behaviors and updated my parsing expression:
+
+```js
+const numbers = content.trim().split(/\n/).map(Number);
+```
+
+The answer was accepted. Trimming fixed the trailing whitespace in this input; it is not a substitute for validating arbitrary input, such as internal blank lines or malformed IDs.
+
+### 4. Reflection
+
+- Reusing an existing algorithm saved effort, but also carried forward an unnoticed parsing assumption.
+- A correct sorting and aggregation algorithm can still produce an incorrect result if the transformed data is wrong.
+- Isolating a behavior with a small experiment is an effective debugging technique.
+- A targeted hint helped me investigate the issue without having AI write the final solution.
+
+Part 1 exposed a gap in my syntactic fluency. Part 2 reinforced the importance of understanding the data flowing through my code. Both are skills I want to keep exercising.
+
+[Original solution](part-2.js)
